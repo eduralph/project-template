@@ -32,6 +32,11 @@ interpolates the event payload into its script; it reads only the author's login
 PR number from the payload and posts a fixed comment. A change that adds an
 `actions/checkout` step or a `${{ github.event` expression to that workflow is in scope.
 
+Also in place: the text of an issue or a comment is written by whoever can open one. It is
+attacker-controlled wherever an agent or a workflow reads it. A change that lets such
+text decide what an agent or a workflow publishes (an issue, a comment, PR text, a
+commit) is in scope.
+
 ## What must hold
 
 - _The properties a finding breaks. These are what the security review checks._
@@ -56,9 +61,9 @@ project's use of it is what makes it exploitable)._
 - Nothing checks issues, PR text, comments or committed prose for private context that is
   not a credential (a local path, the name of a private repository); only a written rule
   keeps an agent from writing it there (`AGENTS.md`, "No private context"). The missing
-  check on its own is the known gap. Still in scope: a change that lets input an outsider
-  controls (an issue thread an agent or a workflow reads) steer such a disclosure, and a
-  credential committed past an *active* guard.
+  check on its own is the known gap. Outsider-controlled text that steers such a
+  disclosure is an untrusted input, listed above, and a credential committed past an
+  *active* guard stays in scope.
 
 ## How to exercise it
 
