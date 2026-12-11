@@ -90,6 +90,16 @@ _What is not mitigated, why that is acceptable, and who accepted it._
   match only after activation, and gitleaks rules that need a file's path, which do not
   fire on the staged-blob pass. GitHub push protection is the backstop for a public
   repository; a private repository on a personal account has none.
+- **An agent can publish private context without committing it.** An agent working here
+  can know things no repository holds, such as local paths, private repositories and
+  how a maintainer works, and can write them into an issue, a PR description or a
+  comment, which never pass the pre-commit guard. `AGENTS.md` (Change discipline, "No private
+  context") tells agents to leave such facts out and to ask instead. Residual:
+  this is a written rule, not a check; nothing scans issue or PR text, and a human
+  reviews it only after it is public. The rule covers what an agent writes of its own
+  accord, under whatever account it posts. An outsider steering an agent or a workflow into such a disclosure through
+  text they control, such as an issue thread, is an attack and stays in the scope of
+  security review.
 
 ## 14.9 Gaps and their disposition
 

@@ -53,6 +53,12 @@ project's use of it is what makes it exploitable)._
   and the gitleaks policy taken from the default branch) and is skipped by `git commit --no-verify`. The limits listed under "Known limits" in
   `.secret-guard/activate.sh` are known gaps too. A way to get a secret committed past an
   *active* guard is in scope.
+- Nothing checks issues, PR text, comments or committed prose for private context that is
+  not a credential (a local path, the name of a private repository); only a written rule
+  keeps an agent from writing it there (`AGENTS.md`, "No private context"). The missing
+  check on its own is the known gap. Still in scope: a change that lets input an outsider
+  controls (an issue thread an agent or a workflow reads) steer such a disclosure, and a
+  credential committed past an *active* guard.
 
 ## How to exercise it
 
