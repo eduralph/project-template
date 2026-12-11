@@ -63,6 +63,12 @@ agent-specific discipline.
 - You must be able to explain every line you change. The person who opens the PR
   answers for it in review.
 - Keep the checks green (the command is in [CONTRIBUTING.md](CONTRIBUTING.md)).
+- **Public information only.** What you write here (code, comments, docs, commit
+  messages, issues and PR text) draws only on what is already public in the project's
+  repositories. Leave out anything you know from elsewhere: a maintainer's machine or
+  local paths, private repositories and instances, accounts, personal details, and where
+  or how someone runs or tests the project. If a change seems to need such a fact, ask
+  the maintainer instead of writing it down.
 
 ## Design documents — pick the right class, change it the right way
 
