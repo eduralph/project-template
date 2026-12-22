@@ -127,6 +127,14 @@ jobs:
               docs/design/adr/[0-9]*.md|docs/design/proposals/draft/[0-9]*.md|docs/design/proposals/accepted/[0-9]*.md)
                 status_from_base "$path"
                 ;;
+              # The spec index is not a spec and carries no status: ADR-0004 lets index
+              # edits through, as the numbered globs above do for the ADR and proposal
+              # indexes. Only the index itself: in a case pattern `*` also matches `/`, so
+              # a wider pattern would exempt READMEs inside a stable spec's conformance
+              # directory too.
+              docs/design/specs/README.md)
+                return 1
+                ;;
               docs/design/specs/*)
                 governing_spec=$(governing_spec_for "$path") || return 1
                 status_from_base "$governing_spec"
